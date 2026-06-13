@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+/* Custom scrollbar */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #333 #0a0a0a;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+
+  *,
+  *::before,
+  *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    line-height: 1.6;
+    overflow-x: hidden;
+    background-color: var(--color-bg-primary);
+    color: white;
+    position: relative;
+  }
+
+  body:before{
+  content: "";
+  position: fixed;
+  inset: 0;
+
+  background-image: url("/assets/bg-topo.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+
+  opacity: 0.15; /* Adjust here */
+
+  z-index: -1;
+}
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  ul {
+    list-style: none;
+  }
+}
+
+/* Hero title outline effect — needs -webkit-text-stroke which Tailwind doesn't support */
+@layer components {
+  .hero-title-outline {
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.25);
+  }
+}
+
+@theme {
+  --color-bg-primary: #0a0a0a;
+  --color-bg-secondary: #111111;
+  --color-bg-card: #0d0d0d;
+  --color-bg-card-hover: #141414;
+  --color-bg-sidebar: #0c0c0c;
+
+  --color-accent-green: #00e87b;
+  --color-accent-cyan: #00d4ff;
+  --color-accent-purple: #a78bfa;
+  --color-accent-orange: #f59e0b;
+  --color-accent-pink: #ec4899;
+
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #b0b0b0;
+  --color-text-muted: #666666;
+
+  --color-border-base: rgba(255, 255, 255, 0.08);
+  --color-border-hover: rgba(255, 255, 255, 0.15);
+
+  --color-code-keyword: #c678dd;
+  --color-code-variable: #61afef;
+  --color-code-string: #98c379;
+  --color-code-property: #e5c07b;
+  --color-code-operator: #56b6c2;
+
+  --font-body: 'Inter', sans-serif;
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-mono: 'Fira Code', monospace;
+  --font-logo: 'Orbitron', sans-serif;
+
+  --width-sidebar: 80px;
+  --width-sidebar-expanded: 220px;
+
+  --spacing-sidebar: 80px;
+  --spacing-sidebar-expanded: 220px;
+
+  --animate-fade-in: fade-in 0.6s ease forwards;
+  --animate-fade-in-left: fade-in-left 0.6s ease forwards;
+  --animate-fade-in-right: fade-in-right 0.6s ease forwards;
+  --animate-blink: blink 1s step-end infinite;
+  --animate-pulse: pulse 2s ease-in-out infinite;
+  --animate-spin: spin 1s linear infinite;
+
+  @keyframes fade-in {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in-left {
+    0% {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes fade-in-right {
+    0% {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes blink {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes pulse {
+
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(0, 232, 123, 0.4);
+    }
+
+    50% {
+      box-shadow: 0 0 0 8px rgba(0, 232, 123, 0);
+    }
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
