@@ -23,7 +23,7 @@ export default function Contact() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          access_key: '8407214c-ceb0-4129-b7ed-7e5d6077725b',
+          access_key: '22927b33-b2d1-48a8-91ee-b489f24e8622',
           to_email: 'srilakshmank26@gmail.com',
           name: formData.name,
           email: formData.email,
@@ -33,6 +33,7 @@ export default function Contact() {
       });
 
       const result = await response.json();
+      console.log('Web3Forms Response:', result);
 
       if (result.success) {
         setSubmitState('sent');
@@ -40,10 +41,12 @@ export default function Contact() {
         setTimeout(() => setSubmitState('idle'), 3000);
       } else {
         setSubmitState('idle');
-        alert('Failed to send message. Please try again.');
+        console.error('Form error:', result.message);
+        alert(`Failed to send message: ${result.message || 'Please check your email and try again.'}`);
       }
-    } catch {
+    } catch (error) {
       setSubmitState('idle');
+      console.error('Network error:', error);
       alert('Network error. Please check your connection and try again.');
     }
   };
