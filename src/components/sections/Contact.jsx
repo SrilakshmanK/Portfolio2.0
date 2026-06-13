@@ -24,6 +24,7 @@ export default function Contact() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           access_key: '8407214c-ceb0-4129-b7ed-7e5d6077725b',
+          to_email: 'srilakshmank26@gmail.com',
           name: formData.name,
           email: formData.email,
           message: formData.message,
